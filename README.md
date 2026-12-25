@@ -1,8 +1,8 @@
-# shawnpan
+# shawnpan63
 
 Personal blog on machine learning and systems engineering. [Read the blog](https://shawnpan63.github.io/).
 
-**shawnpan is an English-only technical blog.** Write all posts, metadata, navigation, figures, captions, alt text, interactive controls, and code comments in English. Use English for repository documentation and new article templates as well.
+**shawnpan63 is an English-only technical blog.** Write all posts, metadata, navigation, figures, captions, alt text, interactive controls, and code comments in English. Use English for repository documentation and new article templates as well.
 
 Write in Markdown. Node.js builds static HTML, and GitHub Actions publishes the site to GitHub Pages when main changes. The sample article is public by default.
 
