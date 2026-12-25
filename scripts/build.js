@@ -51,6 +51,14 @@ export function build(drafts=false) {
   fs.rmSync(out,{recursive:true,force:true})
   fs.mkdirSync(out)
   fs.cpSync('theme',out+'/theme',{recursive:true})
+  for (const family of ['inter','jetbrains-mono']) {
+    const source = 'node_modules/@fontsource-variable/'+family
+    fs.copyFileSync(source+'/LICENSE',out+'/theme/'+family+'-LICENSE.txt')
+    for (const style of ['normal','italic']) {
+      const file = family+'-latin-wght-'+style+'.woff2'
+      fs.copyFileSync(source+'/files/'+file,out+'/theme/'+file)
+    }
+  }
   const katexDir = 'node_modules/katex/dist/'
   fs.copyFileSync(katexDir+'katex.min.css',out+'/theme/katex.css')
   fs.cpSync(katexDir+'fonts',out+'/theme/fonts',{recursive:true})
@@ -62,6 +70,7 @@ export function build(drafts=false) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${post?esc(post.title)+' · ':''}${name}</title>
 <meta name="description" content="${esc(post?.summary||site.description)}">
+<link rel="preload" href="${root}theme/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" href="${root}feed.xml">
 ${(post?['katex','code','style']:['style']).map(s=>`<link rel="stylesheet" href="${root}theme/${s}.css">`).join('')}
 </head><body><header><a class="brand" href="${root}"><i></i>${name}</a>
